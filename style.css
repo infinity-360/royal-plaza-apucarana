@@ -48,13 +48,15 @@ p+p{margin-top:.8rem}
 .head p:not(.eyebrow){color:var(--mute)}
 .about{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:center;max-width:1200px;margin:auto}
 .about-img{position:relative}
-.fachada,.pano{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;box-shadow:24px 24px 0 var(--cream)}
-.pano-toggle{position:absolute;left:1rem;bottom:1rem;border:0;cursor:pointer;background:rgba(0,0,0,.6);color:#fff;font:600 .8rem var(--sans);padding:.55rem 1rem;border-radius:24px}
-.pano-toggle:hover{background:var(--gold)}
-[hidden]{display:none!important}
-.pano{background:#cfd8e3;cursor:grab;touch-action:none}
+.fachada{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;box-shadow:24px 24px 0 var(--cream)}
+.tour{grid-column:1/-1;margin-top:1rem}
+.tour h3{font:700 clamp(1.4rem,2.5vw,1.9rem) var(--serif);margin-bottom:1.2rem}
+.tour h3 em{font-style:italic;font-weight:500;color:var(--gold)}
+.tour-view{position:relative}
+.pano{display:block;width:100%;aspect-ratio:21/9;border-radius:16px;background:#cfd8e3;cursor:grab;touch-action:none}
 .pano:active{cursor:grabbing}
-.about-img:fullscreen .pano{aspect-ratio:auto;height:100%;border-radius:0;box-shadow:none}
+.pano-hint{position:absolute;left:1rem;top:1rem;background:rgba(0,0,0,.55);color:#fff;font-size:.75rem;font-weight:600;padding:.35rem .8rem;border-radius:20px;pointer-events:none}
+.tour-view:fullscreen .pano{aspect-ratio:auto;height:100%;border-radius:0}
 .pano-ctl{position:absolute;right:1rem;top:1rem;display:flex;flex-direction:column;gap:.4rem}
 .pano-ctl button{width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:1.1rem;cursor:pointer}
 .pano-ctl button:hover{background:var(--gold)}
@@ -135,6 +137,7 @@ dialog#gal::backdrop{background:rgba(10,8,5,.92)}
   .booking label{border:0;border-bottom:1px solid #eee}
   .booking .btn{grid-column:span 2}
   .about,.cafe,.loc{grid-template-columns:1fr;gap:2.5rem}
+  .pano{aspect-ratio:4/3}
   .facts{grid-template-columns:repeat(2,1fr)}
   .explore-grid{grid-template-columns:1fr}
   .insta-grid{grid-template-columns:repeat(3,1fr)}

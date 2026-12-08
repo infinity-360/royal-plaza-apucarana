@@ -150,7 +150,6 @@ if (pano) {
     if (b.dataset.z) zoom(+b.dataset.z);
     else document.fullscreenElement ? document.exitFullscreen() : pano.parentElement.requestFullscreen?.();
   });
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(pano);
 
   const load = () => {
     // Aberto direto do disco (file://) o WebGL recusa imagens locais; usa a cópia embutida em .js
@@ -160,18 +159,12 @@ if (pano) {
     } else start('img/hotel/fachada-360.jpg');
   };
 
-  // Foto nítida por padrão; o 360° só é baixado quando o visitante pede
-  const toggle = document.querySelector('.pano-toggle'), foto = document.querySelector('.fachada');
-  const extras = [pano, document.querySelector('.pano-ctl'), document.querySelector('.pano-credit')];
+  // O 360° (~700 KB) só é baixado quando o visitante se aproxima dele; gira só enquanto visível
   let loaded = false;
-  toggle.addEventListener('click', () => {
-    const on = toggle.getAttribute('aria-pressed') !== 'true';
-    toggle.setAttribute('aria-pressed', on);
-    toggle.textContent = on ? '✕ Voltar para a foto' : '⟲ Ver em 360°';
-    foto.hidden = on; extras.forEach(el => { el.hidden = !on; });
-    if (on && !loaded) { loaded = true; load(); }
-    dirty = true;
-  });
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    if (visible && !loaded) { loaded = true; load(); }
+  }, { rootMargin: '300px' }).observe(pano);
 }
 
 document.getElementById('ano').textContent = new Date().getFullYear();

@@ -63,14 +63,6 @@
 <section class="section about" id="sobre">
   <div class="about-img">
     <img src="img/hotel/fachada.jpg" alt="Fachada do Royal Plaza Hotel, Rua Rio Branco 519" class="fachada" loading="lazy">
-    <canvas class="pano" id="pano" tabindex="0" role="img" hidden aria-label="Vista 360° da rua do Royal Plaza Hotel. Arraste ou use as setas para olhar ao redor."></canvas>
-    <button type="button" class="pano-toggle" aria-pressed="false">⟲ Ver em 360°</button>
-    <div class="pano-ctl" hidden>
-      <button type="button" data-z="-1" aria-label="Aproximar">+</button>
-      <button type="button" data-z="1" aria-label="Afastar">−</button>
-      <button type="button" data-fs aria-label="Tela cheia">⛶</button>
-    </div>
-    <small class="pano-credit" hidden>Imagem 360°: Google Street View</small>
   </div>
   <div>
     <p class="eyebrow">O Hotel</p>
@@ -173,6 +165,20 @@
   </div>
   <iframe title="Mapa do Royal Plaza Hotel" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
     src="https://www.google.com/maps?q=Rua+Rio+Branco,+519,+Apucarana+-+PR,+86800-120&output=embed"></iframe>
+  <div class="tour">
+    <p class="eyebrow">Tour virtual 360°</p>
+    <h3>Conheça a rua do hotel <em>antes de chegar</em></h3>
+    <div class="tour-view">
+      <canvas class="pano" id="pano" tabindex="0" role="img" aria-label="Vista 360° da Rua Rio Branco em frente ao Royal Plaza Hotel. Arraste ou use as setas para olhar ao redor."></canvas>
+      <span class="pano-hint">⟲ arraste para olhar ao redor</span>
+      <div class="pano-ctl">
+        <button type="button" data-z="-1" aria-label="Aproximar">+</button>
+        <button type="button" data-z="1" aria-label="Afastar">−</button>
+        <button type="button" data-fs aria-label="Tela cheia">⛶</button>
+      </div>
+      <small class="pano-credit">Imagem 360°: Google Street View</small>
+    </div>
+  </div>
 </section>
 
 <footer class="footer" id="contato">
